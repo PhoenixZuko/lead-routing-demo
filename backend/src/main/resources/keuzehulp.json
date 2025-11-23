@@ -1,0 +1,173 @@
+{
+  "questions": [
+    {
+      "id": "postCode",
+      "label": "What is your postal code?",
+      "type": "text",
+      "validation": {
+        "pattern": "^[1-9][0-9]{3}\\s?[A-Z]{2}$",
+        "message": "Please enter a valid Dutch postal code (4 digits + 2 letters)"
+      }
+    },
+    {
+      "id": "homeType",
+      "label": "What type of home do you live in?",
+      "type": "select",
+      "options": [
+        { "value": "apartment", "score": 10 },
+        { "value": "terraced", "score": 20 },
+        { "value": "semi-detached", "score": 30 },
+        { "value": "detached", "score": 40 }
+      ]
+    },
+    {
+      "id": "buildYear",
+      "label": "What is the construction year of your home?",
+      "type": "select",
+      "options": [
+        { "value": "Before 1970", "score": 5 },
+        { "value": "1970 - 1990", "score": 15 },
+        { "value": "1990 - 2010", "score": 25 },
+        { "value": "After 2010", "score": 35 }
+      ]
+    },
+    {
+      "id": "insulation",
+      "label": "How well insulated is your home?",
+      "type": "select",
+      "options": [
+        { "value": "Low", "score": 10 },
+        { "value": "Medium", "score": 20 },
+        { "value": "High", "score": 35 }
+      ]
+    },
+    {
+      "id": "windows",
+      "label": "What type of windows do you have?",
+      "type": "select",
+      "options": [
+        { "value": "Single glazing", "score": 5 },
+        { "value": "Double glazing", "score": 15 },
+        { "value": "HR++ glazing", "score": 25 },
+        { "value": "Triple glazing", "score": 30 }
+      ]
+    },
+    {
+      "id": "heatingSystem",
+      "label": "What type of heating system do you currently use?",
+      "type": "select",
+      "options": [
+        { "value": "Gas boiler (CV)", "score": 10 },
+        { "value": "Hybrid heat pump", "score": 25 },
+        { "value": "Full electric heat pump", "score": 40 }
+      ]
+    },
+    {
+      "id": "radiators",
+      "label": "What type of radiators do you have?",
+      "type": "select",
+      "options": [
+        { "value": "Old cast-iron radiators", "score": 5 },
+        { "value": "Standard radiators", "score": 15 },
+        { "value": "Low-temperature radiators", "score": 30 },
+        { "value": "Floor heating", "score": 40 }
+      ]
+    },
+    {
+      "id": "surface",
+      "label": "Surface area of your home (m²)?",
+      "type": "number",
+      "scoreRange": {
+        "min": 0,
+        "max": 200,
+        "factor": 0.3
+      }
+    },
+    {
+      "id": "hotWaterUsage",
+      "label": "How many people live in the home (hot water usage)?",
+      "type": "select",
+      "options": [
+        { "value": "1 person", "score": 5 },
+        { "value": "2 people", "score": 10 },
+        { "value": "3-4 people", "score": 20 },
+        { "value": "5+ people", "score": 25 }
+      ]
+    },
+    {
+      "id": "solar",
+      "label": "Do you have solar panels?",
+      "type": "select",
+      "options": [
+        { "value": "No", "score": 0 },
+        { "value": "Yes, few panels", "score": 10 },
+        { "value": "Yes, many panels", "score": 20 }
+      ]
+    },
+    {
+      "id": "budget",
+      "label": "What is your estimated budget for improvements?",
+      "type": "select",
+      "options": [
+        { "value": "Under €2.000", "score": 5 },
+        { "value": "€2.000 - €5.000", "score": 15 },
+        { "value": "€5.000 - €10.000", "score": 25 },
+        { "value": "€10.000+", "score": 35 }
+      ]
+    }
+  ],
+
+  "partners": [
+    {
+      "id": "eco_heat",
+      "name": "EcoHeat Solutions",
+      "eligibility": {
+        "acceptedRecommendations": ["Full Electric Heat Pump"],
+        "minScore": 180,
+        "acceptedHomeTypes": ["detached", "semi-detached"]
+      },
+      "distribution": {
+        "maxDailyLeads": 20,
+        "shareWeight": 0.5
+      },
+      "delivery": {
+        "method": "webhook",
+        "endpoint": "https://ecoheat.nl/api/leads"
+      },
+      "active": true
+    },
+    {
+      "id": "hybridwarmte",
+      "name": "HybridWarmte BV",
+      "eligibility": {
+        "acceptedRecommendations": ["Hybrid Heat Pump"],
+        "minScore": 120
+      },
+      "distribution": {
+        "maxDailyLeads": 15,
+        "shareWeight": 0.3
+      },
+      "delivery": {
+        "method": "api",
+        "endpoint": "https://hybridwarmte.nl/integrations/leads"
+      },
+      "active": true
+    },
+    {
+      "id": "local_install",
+      "name": "Neighborhood Installers",
+      "eligibility": {
+        "acceptedRecommendations": ["Hybrid Heat Pump", "Full Electric Heat Pump"]
+      },
+      "distribution": {
+        "maxDailyLeads": 50,
+        "shareWeight": 0.2
+      },
+      "delivery": {
+        "method": "email",
+        "email": "leads@installers.nl"
+      },
+      "active": true
+    }
+  ]
+}

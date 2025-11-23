@@ -1,0 +1,59 @@
+{
+  "questions": [
+    {
+      "id": "homeType",
+      "label": "What type of home do you live in?",
+      "type": "select",
+      "options": ["apartment", "detached", "semi-detached", "terraced"],
+      "weights": {
+        "apartment": 5,
+        "terraced": 10,
+        "semi-detached": 15,
+        "detached": 20
+      }
+    },
+    {
+      "id": "insulation",
+      "label": "How good is the insulation?",
+      "type": "select",
+      "options": ["poor", "medium", "good", "excellent"],
+      "weights": {
+        "poor": -20,
+        "medium": 0,
+        "good": 10,
+        "excellent": 15
+      }
+    },
+    {
+      "id": "surface",
+      "label": "Total heated surface area (m²)",
+      "type": "number",
+      "weights": {
+        "min": 0,
+        "max": 200,
+        "factor": 0.2
+      }
+    },
+    {
+      "id": "budget",
+      "label": "What is your budget?",
+      "type": "select",
+      "options": ["<10000", "10000-20000", ">20000"],
+      "weights": {
+        "<10000": -10,
+        "10000-20000": 5,
+        ">20000": 15
+      }
+    },
+    {
+      "id": "occupants",
+      "label": "How many people live in the house?",
+      "type": "number",
+      "weights": {
+        "min": 1,
+        "max": 6,
+        "factor": 2
+      }
+    }
+  ]
+}

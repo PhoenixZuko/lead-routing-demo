@@ -1,0 +1,79 @@
+{
+  "history" : [ {
+    "id" : "74a3a4f6-ef86-42f1-b58d-2005b1f27c3a",
+    "timestamp" : "2025-11-23T03:10:22.207360100",
+    "answers" : {
+      "postCode" : "3011 AB",
+      "homeType" : "terraced",
+      "buildYear" : "1990 - 2010",
+      "insulation" : "Medium",
+      "windows" : "HR++ glazing",
+      "heatingSystem" : "Hybrid heat pump",
+      "radiators" : "Low-temperature radiators",
+      "surface" : "89",
+      "hotWaterUsage" : "2 people",
+      "solar" : "Yes, few panels",
+      "budget" : "€10.000+"
+    },
+    "score" : 226,
+    "recommendation" : "Full Electric Heat Pump",
+    "partnerName" : "EcoHeat Solutions",
+    "partnerUrl" : "https://ecoheat.nl/api/leads"
+  }, {
+    "id" : "4c109b5c-f069-4b01-972c-20fcf50946e7",
+    "timestamp" : "2025-11-23T03:28:54.830802400",
+    "answers" : {
+      "postCode" : "3001 AS",
+      "homeType" : "apartment",
+      "buildYear" : "1970 - 1990",
+      "insulation" : "Medium",
+      "windows" : "HR++ glazing",
+      "heatingSystem" : "Hybrid heat pump",
+      "radiators" : "Standard radiators",
+      "surface" : "66",
+      "hotWaterUsage" : "2 people",
+      "solar" : "Yes, few panels",
+      "budget" : "€5.000 - €10.000"
+    },
+    "score" : 174,
+    "recommendation" : "Full Electric Heat Pump",
+    "partnerName" : "EcoHeat Solutions",
+    "partnerUrl" : "https://ecoheat.nl/api/leads"
+  }, {
+    "id" : "64602a0c-9750-494d-b402-2933d4d58ec8",
+    "timestamp" : "2025-11-23T06:08:04.463487",
+    "answers" : {
+      "postCode" : "5000 AD",
+      "homeType" : "semi-detached",
+      "buildYear" : "1970 - 1990",
+      "insulation" : "High",
+      "windows" : "HR++ glazing",
+      "heatingSystem" : "Hybrid heat pump",
+      "radiators" : "Standard radiators",
+      "surface" : "90",
+      "hotWaterUsage" : "3-4 people",
+      "solar" : "Yes, few panels",
+      "budget" : "€10.000+"
+    },
+    "score" : 237,
+    "recommendation" : "Full Electric Heat Pump",
+    "partnerName" : "EcoHeat Solutions",
+    "partnerUrl" : "https://ecoheat.nl/api/leads"
+  }, {
+    "id" : "2207a914-d617-4eaf-92ca-11deab5de53d",
+    "timestamp" : "2025-11-23T06:10:17.465887200",
+    "answers" : {
+      "windows" : "Single glazing",
+      "heatingSystem" : "Hybrid heat pump",
+      "radiators" : "Low-temperature radiators",
+      "surface" : "89",
+      "hotWaterUsage" : "5+ people",
+      "solar" : "Yes, many panels",
+      "budget" : "Under €2.000"
+    },
+    "score" : 136,
+    "recommendation" : "Full Electric Heat Pump",
+    "partnerName" : "EcoHeat Solutions",
+    "partnerUrl" : "https://ecoheat.nl/api/leads"
+  } ]
+}
