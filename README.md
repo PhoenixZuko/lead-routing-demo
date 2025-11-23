@@ -16,13 +16,9 @@ Visual styling can be extended later — the focus here is backend architecture,
 The focus is clarity, extensibility, and a foundation that can evolve into the real EnergieJungle backend.
 Demo Videos
 🎥 Full Flow Walkthrough
-https://youtu.be/XXXXX
+https://www.youtube.com/watch?v=hHo2d6ZtO1g
 
-🎥 How dynamic questions work (edit JSON → instant UI change)
-https://youtu.be/YYYYY
 
-🎥 Code + architecture explanation (2 min)
-https://youtu.be/ZZZZZ
 
  
 Tech Stack
