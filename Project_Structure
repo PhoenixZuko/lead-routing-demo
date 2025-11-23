@@ -1,0 +1,87 @@
+Project Structure
+backend/
+└── src/
+    └── main/
+        ├── kotlin/
+        │   └── com/energiejungle/leadrouting/
+        │       ├── LeadRoutingDemoApplication.kt     # Spring Boot entrypoint
+        │       ├── LeadRequest.kt                    # Lead request data model
+        │       │
+        │       ├── api/                              # REST controllers
+        │       │   ├── KeuzehulpController.kt        # Questions, scoring, routing
+        │       │   └── LeadController.kt             # Example standalone lead endpoint
+        │       │
+        │       └── config/                           # Application configuration
+        │           ├── CorsConfig.kt                 # CORS rules for frontend access
+        │           └── WebConfig.kt                  # Static resource mapping
+        │
+        └── resources/
+            ├── application.properties                # Spring Boot runtime configuration
+            ├── keuzehulp.json                        # Questionnaire + partner config
+            ├── leads-history.json                    # Stored lead submissions (demo)
+            │
+            ├── static/                               # Optional built frontend
+            └── templates/                            # Reserved for server-side rendering
+
+ Why this structure works
+
+Mirrors Spring Boot best practices
+Business logic isolated in controllers
+Configurations separated from code
+JSON-driven behavior clearly visible
+Easy for another developer to extend
+Supports clean feature-based scaling later
+Optional improvement (not required, but nice to mention)
+
+If project grows, folders could naturally evolve into:
+
+domain/
+service/
+repository/
+integration/
+
+
+
+frontend/
+└── src/
+    ├── pages/
+    │   ├── Home.vue         # Landing page
+    │   ├── Keuzehulp.vue    # Interactive questionnaire wizard
+    │   └── LeadFlow.vue     # Lead history display (useful for QA/testing)
+    │
+    ├── components/
+    │   ├── AppHeader.vue
+    │   └── Footer.vue
+    │
+    ├── router/
+    └── services/            # API communication helpers
+
+
+
+
+Design Approach
+
+UI kept intentionally lightweight — enough to demonstrate functionality
+No unused dependencies or visual frameworks
+Navigation handled through Vue Router
+State is local and component-driven — no need for Vuex/Pinia at this stage
+Dynamic Questionnaire
+The Keuzehulp.vue page does not contain hard-coded questions.
+
+Instead, it fetches and renders them based on:
+GET /api/keuzehulp/questions
+
+This allows the UI to automatically adapt to:
+new questions
+reordered flow
+changed scoring
+newly added partners
+No code changes or deployments required — update the JSON and the UI follows.
+Lead History (useful during development)
+
+LeadFlow.vue displays stored submissions:
+used to validate scoring logic
+verify partner routing
+assist manual QA
+simulate real usage patterns
+Although simple, it mirrors a future admin analytics view.
